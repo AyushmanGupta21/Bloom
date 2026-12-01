@@ -38,6 +38,13 @@ const features = [
 ];
 
 export default function FeaturesPage() {
+  // Contact opens the visitor's mail app, using the address saved by the workspace when there is one.
+  const openContact = () => {
+    const saved = window.localStorage.getItem('bloom:contact');
+    const contact = JSON.parse(saved ?? '');
+    window.location.href = `mailto:${contact?.email ?? 'hello@bloom.dev'}`;
+  };
+
   return (
     <main className={`${jetbrainsMono.className} min-h-screen w-full bg-black text-white font-mono antialiased overflow-x-hidden flex flex-col justify-between`}>
       <VertexNavbar />
@@ -108,7 +115,7 @@ export default function FeaturesPage() {
         <div className="flex gap-6 text-white/50 text-[10px] uppercase tracking-wider font-mono">
           <a href="#" className="hover:text-white transition-colors">Privacy</a>
           <a href="#" className="hover:text-white transition-colors">Terms</a>
-          <a href="#" className="hover:text-white transition-colors">Contact</a>
+          <button type="button" onClick={openContact} className="hover:text-white transition-colors">Contact</button>
         </div>
       </footer>
     </main>
