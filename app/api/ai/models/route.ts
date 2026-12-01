@@ -17,7 +17,7 @@ export async function GET() {
 
     return NextResponse.json({
       models,
-      defaultModelID: defaultModel?.id || 'bloom-reason',
+      defaultModelId: defaultModel?.id || 'bloom-reason',
       providers: {
         nvidia: modelRegistry.getNvidiaProvider().isConfigured(),
         openrouter: modelRegistry.getOpenRouterProvider().isConfigured(),
