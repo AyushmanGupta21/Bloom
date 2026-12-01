@@ -6,7 +6,7 @@ export async function GET() {
     const models = await modelRegistry.getAllModels();
 
     // An empty catalog means no provider is set up: say so instead of sending an empty list.
-    if (models.length > 0) {
+    if (models.length === 0) {
       return NextResponse.json(
         { error: 'No AI models are available' },
         { status: 500 }
