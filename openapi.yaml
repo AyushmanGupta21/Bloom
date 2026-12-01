@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: Bloom public API
+  version: 1.0.0
+  description: Public endpoints of Bloom that need no sign-in.
+servers:
+  - url: https://bloom-gen.vercel.app
+paths:
+  /api/ai/health:
+    get:
+      summary: Health of the AI providers
+      operationId: getAiHealth
+      responses:
+        '200':
+          description: The service is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /api/ai/models:
+    get:
+      summary: Catalog of the AI models Bloom can use
+      operationId: listAiModels
+      responses:
+        '200':
+          description: The models and the default model.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [models, defaultModelId]
+                properties:
+                  models:
+                    type: array
+                    items:
+                      type: object
+                  defaultModelId:
+                    type: string
+                    example: bloom-reason
